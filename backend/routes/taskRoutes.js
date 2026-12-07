@@ -1,0 +1,20 @@
+const express = require('express')
+const { addBlocker, addComment, addWorkLog, createTask, deleteTask, getTask, listActivity, listTasks, taskActivity, updateBlocker, updateLinks, updateTask } = require('../controllers/taskController')
+const { protect, requireRole } = require('../middleware/auth')
+
+const router = express.Router()
+router.use(protect)
+router.get('/', listTasks)
+router.get('/activity', listActivity)
+router.get('/:id/activity', taskActivity)
+router.post('/:id/comments', addComment)
+router.post('/:id/blockers', addBlocker)
+router.patch('/:id/blockers/:blockerId', updateBlocker)
+router.post('/:id/work-logs', addWorkLog)
+router.patch('/:id/links', updateLinks)
+router.get('/:id', getTask)
+router.post('/', requireRole('manager'), createTask)
+router.put('/:id', updateTask)
+router.delete('/:id', requireRole('manager'), deleteTask)
+
+module.exports = router

@@ -1,0 +1,369 @@
+
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --tf-bg: #f6f7fb;
+  --tf-surface: #ffffff;
+  --tf-surface-muted: #f8f9fd;
+  --tf-border: #e5e7f0;
+  --tf-ink: #10152c;
+  --tf-muted: #647092;
+  --tf-primary: #635bff;
+  --tf-primary-dark: #4f46e5;
+  --tf-shadow: 15 23 42;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 75% -10%, rgb(99 91 255 / 0.1), transparent 30rem),
+    var(--tf-bg);
+  color: var(--tf-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+html.dark body {
+  background:
+    radial-gradient(circle at 75% -10%, rgb(99 91 255 / 0.16), transparent 32rem),
+    #070a18;
+  color: #f8fafc;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::placeholder {
+  color: #9aa4bf;
+  opacity: 1;
+}
+
+/* Shared Taskflow visual system. Page content keeps its existing structure and
+   behavior while these primitives provide one consistent visual language. */
+main > div.mx-auto:not(.min-h-screen) {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  min-height: calc(100vh - 76px);
+  padding: 2.25rem clamp(1rem, 3vw, 2.5rem) 3.75rem;
+}
+
+main > div.mx-auto:not(.min-h-screen)::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, rgb(99 91 255 / 0.025) 1px, transparent 1px),
+    linear-gradient(rgb(99 91 255 / 0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  content: '';
+  mask-image: linear-gradient(to bottom, black, transparent 72%);
+  pointer-events: none;
+}
+
+html.dark main > div.mx-auto:not(.min-h-screen)::before {
+  background-image:
+    linear-gradient(90deg, rgb(129 140 248 / 0.035) 1px, transparent 1px),
+    linear-gradient(rgb(129 140 248 / 0.035) 1px, transparent 1px);
+}
+
+main > div.mx-auto:not(.min-h-screen) > * {
+  position: relative;
+}
+
+/* Keep dense management layouts readable at laptop widths. */
+main > div.mx-auto:not(.min-h-screen) > div.grid {
+  column-gap: 2rem;
+  row-gap: 2rem;
+}
+
+main > div.mx-auto:not(.min-h-screen) > div.grid > aside,
+main > div.mx-auto:not(.min-h-screen) > div.grid > main {
+  min-width: 0;
+}
+
+@media (min-width: 1280px) {
+  main > div.mx-auto:not(.min-h-screen) > div.grid:has(> aside) {
+    grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
+  }
+}
+
+/* The sprint planner contains a nested main pane. Keep each planning surface
+   visually separated instead of allowing the cards to collapse together. */
+main > div.mx-auto:not(.min-h-screen) > div.grid:has(> aside) > main > :is(section, div) {
+  margin-top: 1.5rem;
+}
+
+main > div.mx-auto:not(.min-h-screen) > div.grid:has(> aside) > main > :is(section, div):first-child {
+  margin-top: 0;
+}
+
+main > div.mx-auto:not(.min-h-screen) > div.grid:has(> aside) > main > div > .grid,
+main > div.mx-auto:not(.min-h-screen) > div.grid:has(> aside) > main > section.grid {
+  gap: 1.25rem;
+}
+
+main > div.mx-auto:not(.min-h-screen) > div.grid:has(> aside) > main > div > div + div {
+  margin-top: 1.5rem;
+}
+
+main > div.mx-auto:not(.min-h-screen) .xl\:grid-cols-6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (min-width: 1536px) {
+  main > div.mx-auto:not(.min-h-screen) .xl\:grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Every page header gets the same hierarchy, kicker treatment and rhythm. */
+main > div.mx-auto:not(.min-h-screen) > div:first-child {
+  margin-bottom: 2.25rem;
+}
+
+main > div.mx-auto:not(.min-h-screen) > div:first-child > div:first-child > p:first-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  margin-bottom: 0.9rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgb(99 91 255 / 0.16);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgb(238 242 255 / 0.95), rgb(245 243 255 / 0.8));
+  color: #5148d8;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+html.dark main > div.mx-auto:not(.min-h-screen) > div:first-child > div:first-child > p:first-child {
+  border-color: rgb(129 140 248 / 0.24);
+  background: linear-gradient(135deg, rgb(49 46 129 / 0.44), rgb(76 29 149 / 0.24));
+  color: #c4b5fd;
+}
+
+main > div.mx-auto:not(.min-h-screen) > div:first-child h1 {
+  max-width: 48rem;
+  color: var(--tf-ink);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+html.dark main > div.mx-auto:not(.min-h-screen) > div:first-child h1 {
+  color: #f8fafc;
+}
+
+main > div.mx-auto:not(.min-h-screen) > div:first-child h1 + p {
+  max-width: 48rem;
+  color: var(--tf-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+html.dark main > div.mx-auto:not(.min-h-screen) > div:first-child h1 + p {
+  color: #8993b0;
+}
+
+main h1 {
+  text-wrap: balance;
+}
+
+main h2,
+main h3 {
+  text-wrap: balance;
+}
+
+main .rounded-2xl.border.border-slate-200.bg-white.shadow-sm,
+main .rounded-2xl.border.border-slate-200.bg-white:not(.shadow-none) {
+  border-color: var(--tf-border);
+  background-image: linear-gradient(135deg, rgb(255 255 255 / 0.98), rgb(249 250 255 / 0.94));
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.03), 0 14px 34px rgb(63 57 140 / 0.055);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+main .rounded-2xl.border.border-slate-200.bg-white.shadow-sm:hover,
+main .rounded-2xl.border.border-slate-200.bg-white:not(.shadow-none):hover {
+  border-color: rgb(165 180 252 / 0.7);
+  box-shadow: 0 12px 34px rgb(79 70 229 / 0.08);
+}
+
+html.dark main .rounded-2xl.border.border-slate-800.bg-slate-900.shadow-sm,
+html.dark main .rounded-2xl.border.border-slate-800.bg-slate-900:not(.shadow-none) {
+  border-color: #242944;
+  background-image: linear-gradient(135deg, rgb(20 25 51 / 0.98), rgb(14 17 36 / 0.98));
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 16px 34px rgb(0 0 0 / 0.12);
+}
+
+/* Tailwind dark variants remain separate class names (dark:bg-...), so the
+   light surface selector above needs an explicit dark-mode counterpart. */
+html.dark main .rounded-2xl.border.border-slate-200.bg-white,
+html.dark main .rounded-2xl.border.border-slate-200.bg-white:not(.shadow-none) {
+  border-color: #242944;
+  background-color: #141933;
+  background-image: linear-gradient(135deg, rgb(20 25 51 / 0.98), rgb(14 17 36 / 0.98));
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 16px 34px rgb(0 0 0 / 0.12);
+}
+
+main .rounded-2xl.border.border-slate-200.bg-white > [class*='border-b'],
+main .rounded-2xl.border.border-slate-800.bg-slate-900 > [class*='border-b'] {
+  background: linear-gradient(90deg, rgb(248 250 252 / 0.58), transparent);
+}
+
+html.dark main .rounded-2xl.border.border-slate-800.bg-slate-900 > [class*='border-b'] {
+  background: linear-gradient(90deg, rgb(30 41 78 / 0.32), transparent);
+}
+
+html.dark main .rounded-2xl.border.border-slate-200.bg-white > [class*='border-b'] {
+  background: linear-gradient(90deg, rgb(30 41 78 / 0.32), transparent);
+}
+
+main .rounded-2xl.border.border-dashed {
+  background-image: linear-gradient(135deg, rgb(238 242 255 / 0.9), rgb(248 250 252 / 0.78));
+}
+
+html.dark main .rounded-2xl.border.border-dashed {
+  background-image: linear-gradient(135deg, rgb(30 27 75 / 0.45), rgb(15 23 42 / 0.8));
+}
+
+html.dark main .rounded-2xl.border.border-dashed {
+  background-color: #11152c;
+}
+
+main input:not([type='checkbox']):not([type='radio']),
+main select,
+main textarea {
+  border-radius: 0.8rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+main input:not([type='checkbox']):not([type='radio']):focus,
+main select:focus,
+main textarea:focus {
+  outline: none;
+  border-color: rgb(99 102 241 / 0.85);
+  box-shadow: 0 0 0 4px rgb(99 102 241 / 0.1);
+}
+
+main table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+main .overflow-x-auto {
+  scrollbar-color: #b7bde0 transparent;
+  scrollbar-width: thin;
+}
+
+main thead {
+  background: linear-gradient(90deg, rgb(238 242 255 / 0.65), rgb(248 250 252 / 0.62));
+}
+
+html.dark main thead {
+  background: linear-gradient(90deg, rgb(30 27 75 / 0.38), rgb(15 23 42 / 0.38));
+}
+
+main thead th {
+  letter-spacing: 0.08em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+main tbody tr {
+  transition: background-color 160ms ease;
+}
+
+main tbody tr:hover {
+  background-color: rgb(248 250 252 / 0.75);
+}
+
+html.dark main tbody tr:hover {
+  background-color: rgb(15 23 42 / 0.55);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+main label {
+  color: #47516f;
+  font-weight: 650;
+}
+
+html.dark main label {
+  color: #cbd5e1;
+}
+
+main .divide-y > * {
+  transition: background-color 160ms ease, padding 160ms ease;
+}
+
+main .divide-y > *:hover {
+  background-color: rgb(238 242 255 / 0.42);
+}
+
+html.dark main .divide-y > *:hover {
+  background-color: rgb(30 41 78 / 0.28);
+}
+
+::selection {
+  background: rgb(129 140 248 / 0.28);
+}
+
+@media (max-width: 640px) {
+  main > div.mx-auto:not(.min-h-screen) {
+    padding-top: 1.75rem;
+    padding-bottom: 2.5rem;
+  }
+
+  main > div.mx-auto:not(.min-h-screen) > div:first-child {
+    margin-bottom: 1.75rem;
+  }
+
+  main > div.mx-auto:not(.min-h-screen) > div:first-child h1 {
+    font-size: 2.15rem;
+  }
+}
